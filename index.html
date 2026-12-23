@@ -11,10 +11,19 @@
 </head>
 <body>
 <main>
-  <h1>Caderneta</h1>
-  <p>A receber: <strong id="total"></strong><br>Atrasado: <b id="atrasado"></b><br>Recebido no mês: <span id="recebido"></span></p>
+  <header>
+    <h1>Caderneta</h1>
+    <small>A receber</small>
+    <strong id="total"></strong>
+    <div class="resumo">
+      <div><small>Atrasado</small><b id="atrasado"></b></div>
+      <div><small>Recebido no mês</small><b id="recebido"></b></div>
+    </div>
+  </header>
 
-  <form id="form">
+  <details>
+    <summary>+ Nova dívida</summary>
+    <form id="form">
     <label>Nome <input id="nome" required></label>
     <label>WhatsApp com DDD <input id="telefone" type="tel"></label>
     <label>Valor (R$) <input id="valor" type="number" step="0.01" min="0.01" inputmode="decimal" required></label>
@@ -22,6 +31,12 @@
     <label>Anotação <input id="nota"></label>
     <button>Anotar dívida</button>
   </form>
+  </details>
+
+  <nav>
+    <label><input type="radio" name="aba" checked> Em aberto</label>
+    <label><input type="radio" name="aba" id="verPagas"> Pagas</label>
+  </nav>
 
   <ul id="lista"></ul>
 
