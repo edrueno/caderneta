@@ -50,6 +50,16 @@ function mostrar() {
           a.textContent = "Cobrar no WhatsApp";
           li.append(a);
         }
+        const dia = (d.vencimento > hoje() ? d.vencimento : hoje()).replaceAll("-", "");
+        const ag = document.createElement("a");
+        ag.href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
+          action: "TEMPLATE",
+          text: `Cobrar ${d.nome}: ${reais(d.valor)}`,
+          dates: `${dia}T090000/${dia}T093000`
+        });
+        ag.target = "_blank";
+        ag.textContent = "Lembrar na agenda";
+        li.append(ag);
         li.append(botao("Marcar como pago", () => { d.pagoEm = hoje(); salvar(); }));
       }
       li.append(
