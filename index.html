@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caderneta</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="theme-color" content="#1c2a5e">
+</head>
+<body>
+<main>
+  <h1>Caderneta</h1>
+  <p>A receber: <strong id="total"></strong><br>Atrasado: <b id="atrasado"></b><br>Recebido no mês: <span id="recebido"></span></p>
+
+  <form id="form">
+    <label>Nome <input id="nome" required></label>
+    <label>WhatsApp com DDD <input id="telefone" type="tel"></label>
+    <label>Valor (R$) <input id="valor" type="number" step="0.01" min="0.01" inputmode="decimal" required></label>
+    <label>Vence em <input id="vencimento" type="date" required></label>
+    <label>Anotação <input id="nota"></label>
+    <button>Anotar dívida</button>
+  </form>
+
+  <ul id="lista"></ul>
+
+  <div class="backup">
+    <button id="exportar" type="button">Salvar backup</button>
+    <label>Restaurar backup <input id="importar" type="file" accept=".json"></label>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
